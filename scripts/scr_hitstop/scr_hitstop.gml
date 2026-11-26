@@ -19,5 +19,34 @@ function ativar_histop(_tempo = 30)
 
 function checa_background()
 {
+    //pegando todas as layers da room
+    var _layers = layer_get_all()
+    //armazenando o tamanho do array em uma variavel
+    var _numlayers = array_length(_layers)
+    //nota, arrays vão do indice 0 até o ultimo, nesse caso vai de 0 até 11 e seu tamanho é 12
+    
+    for (var i =0; i < _numlayers; i++){
+        //mostrando o nome da minha camada
+        //var _nome = layer_get_name(_layers[1])
+        //show_message(_nome)
+        
+        //guardando o layer atual
+        var _atual = _layers[i]
+        //guardando o id das layers para saber se é background ou n, se for vai da -1
+        var _teste = layer_background_get_id(_atual)
+        //se o atual der -1 então não é camada de background
+        if _atual != -1{
+            //pegando nome da camada
+            var _nome = layer_get_name(_atual)
+            show_message(_nome)
+        }
+    }
     
 }
+
+
+
+
+
+
+
