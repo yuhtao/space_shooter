@@ -39,7 +39,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.0.27",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"space_shooter",
   "resources":[
@@ -108,8 +108,8 @@
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
   "RoomOrderNodes":[
-    {"roomId":{"name":"mp_home","path":"rooms/mp_home/mp_home.yy",},},
     {"roomId":{"name":"mp_jogo","path":"rooms/mp_jogo/mp_jogo.yy",},},
+    {"roomId":{"name":"mp_home","path":"rooms/mp_home/mp_home.yy",},},
     {"roomId":{"name":"mp_tutorial","path":"rooms/mp_tutorial/mp_tutorial.yy",},},
   ],
   "templateType":"game",

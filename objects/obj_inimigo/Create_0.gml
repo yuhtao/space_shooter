@@ -9,9 +9,17 @@ pode_atirar = 60
 
 disparo_inimigo = function()
 {
-	audio_play_sound(snd_disparo1b, 0, 0, 1, 0, 0.55)
-	var _tiro_inimigo =instance_create_layer(x,y,"disparos",obj_disparo_inimigo1)	
-	_tiro_inimigo.vspeed = 5
+    if pode_atirar <= 0
+{
+       	audio_play_sound(snd_disparo1b, 0, 0, 1, 0, 0.55)
+       	var _tiro_inimigo =instance_create_layer(x,y,"disparos",obj_disparo_inimigo1)	
+       	_tiro_inimigo.vspeed = 5
+	//aplico o tempo de recarga do tiro assim o mob irá esperar esse tempo zerar 
+	//para poder atirar de novo
+        pode_atirar = cd_tiro_inimigo
+    }
+
+
 }
 
 
