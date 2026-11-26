@@ -1,3 +1,4 @@
+if global.hitstop == true exit
 //diminuir o tempo do atirar o tempo todo pra poder da um cd entre os disparos
 pode_atirar--
 //se o tempo do pode atirar for menor ou igual a zero

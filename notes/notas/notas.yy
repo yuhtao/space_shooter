@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v2",
+  "%Name":"notas",
+  "name":"notas",
+  "parent":{
+    "name":"Efeitos",
+    "path":"folders/Efeitos.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}

@@ -28,6 +28,7 @@ morrer = function(_cor){
 	if vida > 1 {
 		vida --
 		audio_play_sound(snd_dano, 1, 0, 1, 0, _pitch)
+        ativar_histop(1)
 	}else
 	{
 		instance_destroy()
@@ -187,7 +188,7 @@ maquina_de_estados = function()
             
 			
             //alguma hora ele vai chegar em -100 então se destroi
-			if y < -100 or y > room_height +100 or x <-100 or x > room_width + 100
+			if y < -100 or y > room_height or x <-100 or x > room_width + 100
 			{
 				
 				instance_destroy()

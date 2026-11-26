@@ -1,3 +1,5 @@
+if global.hitstop == true exit
+
 //dando aceleração para o disparo
 //velv vai ser o lerp do valor inicial de velv (0), valor que ele vai chegar é - vel (-10)
 //com incremento de 0.1 (10%)

@@ -1,20 +1,22 @@
+//se o hitstop for ativo então saio desses eventos (não vai funcionar nada)
+if global.hitstop == true exit
 
 mover_jogador()
 
 //debug do nivel do disparo
-if keyboard_check_pressed(vk_numpad1){
-	lv_disparo = 1
-}
-if keyboard_check_pressed(vk_numpad2){
-	lv_disparo = 2
-}
-if keyboard_check_pressed(vk_numpad3){
-	lv_disparo = 3
-}
-
-if keyboard_check_pressed(vk_numpad4){
-	room_restart()
-}
+//if keyboard_check_pressed(vk_numpad1){
+	//lv_disparo = 1
+//}
+//if keyboard_check_pressed(vk_numpad2){
+	//lv_disparo = 2
+//}
+//if keyboard_check_pressed(vk_numpad3){
+	//lv_disparo = 3
+//}
+//
+//if keyboard_check_pressed(vk_numpad4){
+	//room_restart()
+//}
 
 if keyboard_check_pressed(vk_tab)
 {

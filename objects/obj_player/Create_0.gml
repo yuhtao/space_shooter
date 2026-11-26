@@ -242,13 +242,15 @@ perdeu_vida = function()
 		audio_play_sound(snd_dano, 1, 0)
 		//se tomei dano então o tempo para tomar dano roda
 		tempo_para_dano = iframe
+        //tomei dano então vai da aquela travada
+        ativar_histop(15)
 	}
 	//se hp não for maior que 1 então morri, me destroi
 	else
 	{
 		audio_play_sound(snd_explosao, 1, 0)
 		//se morri a vai tremer violentamente
-		treme_tela(120)
+		treme_tela(180)
 		instance_destroy()
 		var _morri = instance_create_layer(x ,y ,"player", obj_boom_player)
 		_morri.image_blend = c_fuchsia

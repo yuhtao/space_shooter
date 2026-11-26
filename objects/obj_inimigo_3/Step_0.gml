@@ -1,3 +1,4 @@
+if global.hitstop == true exit
 maquina_de_estados()
 if estado == "carregando" and disparos == 0 {
 	audio_stop_all()
