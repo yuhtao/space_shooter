@@ -1,0 +1,1 @@
+me_destruir(c_gray, 45)

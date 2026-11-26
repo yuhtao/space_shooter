@@ -1,0 +1,164 @@
+randomise()
+
+vida = 20
+
+lado_escolhido = false
+
+disparos = 0
+
+
+
+cor_original = image_blend
+
+estado = "chegando"
+
+tempo_imortal = 30
+
+pode_apanhar = 0
+
+carregando = 30
+
+esperar = 10
+morrer = function(_cor){
+	var _pitch = random_range(0.8, 1.5)
+	if vida > 1 {
+		vida --
+		audio_play_sound(snd_dano, 1, 0, 1, 0, _pitch)
+	}else
+	{
+		instance_destroy()
+		var _part =instance_create_layer(x, y, "particulas",obj_boom_inimigo)
+		_part.image_blend = _cor
+		_part.image_speed = 0.8
+		audio_play_sound(snd_explosao, 1, 0, , , _pitch)
+		//se morri a vai tremer violentamente
+		treme_tela(120)
+		
+	}
+}
+
+//a tal da maquina de estados
+
+maquina_de_estados = function()
+{
+	//usando switch
+	switch(estado)
+	{
+		//casos
+		case "chegando":
+		
+		//se estou no estado de chegando então vou ganhar +1 em y até 160
+			if y < 160 y += 1
+			
+		//se não, mudo de estado
+			else estado = "carregando"
+		//ao final de todo case eu tenho que da break
+		break
+		
+		//estado de carregar
+		case "carregando":
+			carregando--
+			image_blend = lerp(image_blend,c_red,0.1)
+			
+				if carregando == 0
+				{
+					image_blend = cor_original
+					estado = choose("atirar", "atirar2")
+					//resetando o timer para quando ele voltar a carregar
+					carregando = 150
+				}			
+		break
+		
+		
+		//estado de atirar
+		case "atirar":
+		esperar--
+			if esperar == 0
+			{
+				disparos += 1
+				//encontrando a direção do player
+				//meu x, meu y, x de quem quero "olhar" e y de quem quero olhar
+				if instance_exists(obj_player)
+				{
+					
+					var _dir = point_direction(x, y, obj_player.x, obj_player.y)
+					//criando o tiro
+					var _tiro = instance_create_layer(x, y, "disparos",obj_pei_3_a)
+					_tiro.speed = 3
+					_tiro.direction = _dir
+					audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
+					//ajustando o angulo da imagem
+					//como a sprite ta rotacionada para baixo (-90) pra deixar ela com
+					//angulo 0 a gente soma 90
+					_tiro.image_angle = _dir + 90
+					
+					//apos atirar se meus disparos forem menor que 5 mudo meu estado para 
+					//carregando e reseto o tempo de espera
+					if disparos < 5
+					{
+						estado = "carregando"
+						esperar = 15
+					}
+					else
+					estado = "recuar"
+				}
+			}
+		break
+		
+		case "atirar2":
+		esperar--
+		
+			var _angulo = 255
+			disparos += 1
+			//fazendo com repeat
+			repeat(15)
+			{
+				var _tiro = instance_create_layer(x , y, "disparos",obj_pei_3_b)
+				_tiro.speed = 5
+				_tiro.direction = _angulo
+				_angulo += 15
+				audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
+					
+			}
+			if disparos < 5
+			{
+				estado = "carregando"
+				esperar = 30
+			}
+			else
+			estado = "recuar"
+			
+			//var _direita =	instance_create_layer(x + 15, y, "disparos",obj_pei_3_b)
+			//var _meio =		instance_create_layer(x, y, "disparos",obj_pei_3_b)
+			//var _esquerda = instance_create_layer(x - 15, y, "disparos",obj_pei_3_b)
+			
+			//_direita.vspeed = 5
+			//_direita.hspeed = 1.5
+			
+			//_meio.vspeed = 5
+			
+			
+			//_esquerda.vspeed = 5
+			//_esquerda.hspeed = -1.5
+			
+			
+			
+		break
+		
+		case "recuar":
+			y -= 2
+			if lado_escolhido == false
+			{
+				hspeed = choose(-1, 1)
+				lado_escolhido = true
+			}
+			
+			if y <= ystart 
+			{
+				
+				instance_destroy()
+				
+			}
+		break
+	}
+}

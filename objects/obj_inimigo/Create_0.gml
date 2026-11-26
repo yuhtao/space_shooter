@@ -1,0 +1,37 @@
+//variaveis do inimigo
+randomise()
+
+criado_por_sequencia = in_sequence
+
+cd_tiro_inimigo = 120
+
+pode_atirar = 60
+
+disparo_inimigo = function()
+{
+	audio_play_sound(snd_disparo1b, 0, 0, 1, 0, 0.55)
+	var _tiro_inimigo =instance_create_layer(x,y,"disparos",obj_disparo_inimigo1)	
+	_tiro_inimigo.vspeed = 5
+}
+
+
+//criando a chance de drop o buff
+dropar = function(){
+	var _gacha = random(100)
+	if _gacha > 95
+	{
+		instance_create_layer(x, y, layer, obj_power_up)	
+	}
+}
+
+
+//criei uma função pra cuidar disso globalmente então n preciso mais disso
+
+//inimigo_morre = function(_cor = c_white,_angulo = 0)
+//{
+//	instance_destroy()
+//	var _explosao_inimigo = instance_create_layer(x , y,"inimigos",obj_boom_inimigo)
+//	_explosao_inimigo.image_blend = _cor
+//	_explosao_inimigo.image_angle = _angulo
+	
+//}

@@ -1,0 +1,1 @@
+destruido(c_white, 45, "particulas", obj_particula_tiro)
