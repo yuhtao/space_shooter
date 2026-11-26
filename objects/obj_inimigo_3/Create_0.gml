@@ -80,13 +80,14 @@ maquina_de_estados = function()
 				//meu x, meu y, x de quem quero "olhar" e y de quem quero olhar
 				if instance_exists(obj_player)
 				{
+                    
 					
+					audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
 					var _dir = point_direction(x, y, obj_player.x, obj_player.y)
 					//criando o tiro
 					var _tiro = instance_create_layer(x, y, "disparos",obj_pei_3_a)
-					//_tiro.speed = 3
+					_tiro.velv = 3
 					_tiro.direction = _dir
-					audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
 					//ajustando o angulo da imagem
 					//como a sprite ta rotacionada para baixo (-90) pra deixar ela com
 					//angulo 0 a gente soma 90
@@ -106,19 +107,31 @@ maquina_de_estados = function()
 		break
 		
 		case "atirar2":
-		esperar--
-		
-			var _angulo = 255
+		esperar-- 
+            audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
+            //variavel com angulo inicial do primeiro tiro
+			var _angulo = 230
 			disparos += 1
-			//fazendo com repeat
-			repeat(5)
+			//fazendo repetir o codigo x vezes 
+			repeat(6)
 			{
+                //instanciando tiro e armazenando em uma variavel
 				var _tiro = instance_create_layer(x , y, "disparos",obj_pei_3_b)
-				//_tiro.speed = 5
+                
+				//pegando o valor das variaveis dele com base na direção que ele tem q ir
+                //armazenando a vel
+                var _vel = _tiro.vel 
+                var _velh = lengthdir_x(_vel,_angulo)
+                var _velv = lengthdir_y(_vel, _angulo)
+                
+                //passando o velh e velv do tiro para fazer o angulo
+                _tiro.velh = _velh
+                _tiro.velv = _velv
+                
 				_tiro.direction = _angulo
+                //aumenta o angulo em +15 para cada tiro a cada repetição
 				_angulo += 15
-				audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
-					
+				
 			}
 			if disparos < 5
 			{
