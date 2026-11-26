@@ -6,4 +6,4 @@ velv = lerp(velv, -vel,0.1)
 //após o lerp, irei somar o valor lerpado de velv para y (somar numero negativo da negativo)
 y += velv
 
-show_debug_message(velv)
+//show_debug_message(velv)

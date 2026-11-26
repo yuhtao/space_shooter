@@ -2,6 +2,10 @@ randomise()
 
 vida = 20
 
+velh = 0
+velv = 0
+vel = 1
+dir = 0
 lado_escolhido = false
 
 disparos = 0
@@ -48,7 +52,7 @@ maquina_de_estados = function()
 		case "chegando":
 		
 		//se estou no estado de chegando então vou ganhar +1 em y até 160
-			if y < 160 y += 1
+			if y < 200  velv = vel
 			
 		//se não, mudo de estado
 			else estado = "carregando"
@@ -57,6 +61,7 @@ maquina_de_estados = function()
 		
 		//estado de carregar
 		case "carregando":
+            velv = lerp(velv, 0, 0.1)
 			carregando--
 			image_blend = lerp(image_blend,c_red,0.1)
 			
@@ -83,10 +88,16 @@ maquina_de_estados = function()
                     
 					
 					audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
+                    //variavel que guardará a direção que o tiro tem q ir (direção do player)
 					var _dir = point_direction(x, y, obj_player.x, obj_player.y)
 					//criando o tiro
 					var _tiro = instance_create_layer(x, y, "disparos",obj_pei_3_a)
-					_tiro.velv = 3
+                    //variavel para a velocidade do tiro
+                    var _vel = 3
+                    //informando ao tiro qual será o velh
+					_tiro.velh = lengthdir_x(_vel, _dir)
+                    //informando ao tiro qual será o velv dele
+					_tiro.velv = lengthdir_y(_vel, _dir)
 					_tiro.direction = _dir
 					//ajustando o angulo da imagem
 					//como a sprite ta rotacionada para baixo (-90) pra deixar ela com
@@ -101,7 +112,8 @@ maquina_de_estados = function()
 						esperar = 15
 					}
 					else
-					estado = "recuar"
+					   estado = "recuar"
+                        dir = irandom(359)
 				}
 			}
 		break
@@ -139,7 +151,9 @@ maquina_de_estados = function()
 				esperar = 30
 			}
 			else
-			estado = "recuar"
+                estado = "recuar"
+                dir = irandom(359)
+                
 			
 			//var _direita =	instance_create_layer(x + 15, y, "disparos",obj_pei_3_b)
 			//var _meio =		instance_create_layer(x, y, "disparos",obj_pei_3_b)
@@ -159,14 +173,21 @@ maquina_de_estados = function()
 		break
 		
 		case "recuar":
-			y -= 2
+			 
 			if lado_escolhido == false
 			{
-				hspeed = choose(-1, 1)
-				lado_escolhido = true
+                
+                velh = lengthdir_x(vel + 1,dir) 
+                velv = lengthdir_y(vel + 1 ,dir)
+                
+                lado_escolhido = true
+                
 			}
+            
+            
 			
-			if y <= ystart 
+            //alguma hora ele vai chegar em -100 então se destroi
+			if y < -100 or y > room_height +100 or x <-100 or x > room_width + 100
 			{
 				
 				instance_destroy()

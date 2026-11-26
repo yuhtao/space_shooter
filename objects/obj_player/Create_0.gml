@@ -166,12 +166,12 @@ tiro_2 = function()
 {
 	audio_play_sound(snd_multi_disp, 1, 0)
 	//criando tiro power up que dispara 2 tiros
-	var _tiro = instance_create_layer(x - 18 ,y-10,"disparos", obj_disparo_player)
+	var _tiro = instance_create_layer(x - 12 ,y-10,"disparos", obj_disparo_player)
 	
 	
 	
 	//posso usar a mesma variavel depois para adicionar outro valor nela
-	_tiro = instance_create_layer(x + 18 ,y-10,"disparos", obj_disparo_player)
+	_tiro = instance_create_layer(x + 12 ,y-10,"disparos", obj_disparo_player)
 	
 	
 	
