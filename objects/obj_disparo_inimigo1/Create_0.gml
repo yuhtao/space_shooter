@@ -1,3 +1,7 @@
+velh = 0
+velv = 0
+vel = 4
+
 me_destruir = function(_cor, _angulo){
 
 	//me destruir 

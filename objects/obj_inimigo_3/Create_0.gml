@@ -84,7 +84,7 @@ maquina_de_estados = function()
 					var _dir = point_direction(x, y, obj_player.x, obj_player.y)
 					//criando o tiro
 					var _tiro = instance_create_layer(x, y, "disparos",obj_pei_3_a)
-					_tiro.speed = 3
+					//_tiro.speed = 3
 					_tiro.direction = _dir
 					audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)
 					//ajustando o angulo da imagem
@@ -111,10 +111,10 @@ maquina_de_estados = function()
 			var _angulo = 255
 			disparos += 1
 			//fazendo com repeat
-			repeat(15)
+			repeat(5)
 			{
 				var _tiro = instance_create_layer(x , y, "disparos",obj_pei_3_b)
-				_tiro.speed = 5
+				//_tiro.speed = 5
 				_tiro.direction = _angulo
 				_angulo += 15
 				audio_play_sound(snd_disparo1, 0, 0, 1, 0, 0.55)

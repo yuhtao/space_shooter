@@ -3,7 +3,8 @@
 randomise()
 
 #region variaveis
-
+velh = 0
+velv = 0
 vel = 3
 
 tiro_som = choose(snd_disparo1, snd_disparo1b)
@@ -131,18 +132,19 @@ mover_jogador = function()
 		 escala_x = 0.9
 		 escala_y = 1.8
 		 //chamando o método do tiro dependendo do level dele
-		 if lv_disparo == 1{
+		 if lv_disparo == 1
+        {
 			 
-			 tiro_1()
-		 }
+			 tiro_1() 
+        }
 		 
 		 else if lv_disparo == 2{
 			tiro_2()
 		 }
 		 
 		 else if lv_disparo == 3{
-			 tiro_1()
-			 tiro_2()
+			 tiro_3()
+			 
 		 }
 		 
 		 //cd do tiro
@@ -158,22 +160,20 @@ tiro_1 = function()
 	//depois
 	audio_play_sound(tiro_som, 1, 0)
 	var _tiro =instance_create_layer(x ,y ,"disparos" ,obj_disparo_player)
-	//mexer nela tipo assim, dando vspeed 
-	_tiro.vspeed = -7
-		
+	
 }
 tiro_2 = function()
 {
 	audio_play_sound(snd_multi_disp, 1, 0)
 	//criando tiro power up que dispara 2 tiros
-	var _tiro = instance_create_layer(x - 12 ,y,"disparos", obj_disparo_player)
-	//dando velocidade para os tiros criados
-	_tiro.vspeed = -9
+	var _tiro = instance_create_layer(x - 18 ,y-10,"disparos", obj_disparo_player)
+	
+	
 	
 	//posso usar a mesma variavel depois para adicionar outro valor nela
-	_tiro = instance_create_layer(x + 12 ,y,"disparos", obj_disparo_player)
-	//dando velocidade para os tiros criados
-	_tiro.vspeed = -9
+	_tiro = instance_create_layer(x + 18 ,y-10,"disparos", obj_disparo_player)
+	
+	
 	
 }
 tiro_3 = function()
@@ -182,8 +182,8 @@ tiro_3 = function()
 	// tiro 2 dispara 2 tiros laterais então posso criar um tiro 3 que faz os dois
 	//ao mesmo tempo, mas voce vai ver que eu ao inves de usar o tiro 3, fiz exatamente
 	//o que o tiro 3 faria, chamei esses dois métodos
-	tiro_1()
 	tiro_2()
+	tiro_1()
 	
 }
 

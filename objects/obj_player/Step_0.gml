@@ -1,3 +1,4 @@
+
 mover_jogador()
 
 //debug do nivel do disparo
