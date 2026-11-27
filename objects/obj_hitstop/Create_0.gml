@@ -1,7 +1,7 @@
 //tempo para cancelar o hitstop
 timer_hitstop = 0
 
-checa_background()
+lista_com_backgrounds = pega_backgrounds()
 
 sair_histop = function()
 {
