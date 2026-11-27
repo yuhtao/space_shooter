@@ -9,3 +9,6 @@ velv = lerp(velv, -vel,0.1)
 y += velv
 
 //show_debug_message(velv)
+
+//criando o meu rastro
+var _rastro = instance_create_depth(x, y, depth, obj_rastro_tiro)
