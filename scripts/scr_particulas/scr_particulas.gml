@@ -36,7 +36,8 @@ function cria_particulas(_vida_min = 30, _vida_max = 60, _x = 0, _y = 0, _velh =
             _part.image_angle = _parti_dir
             _part.vida_max = _vida
             _part.vida_atual = _vida
-            _part.image_blend = _cor
+            _part.cor_original = _cor
+            _part.sprite_index = choose(spr_triangulo, spr_linha, spr_seila)
         }
     }
 }

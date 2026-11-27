@@ -13,6 +13,10 @@ image_alpha = _val
 velh = _val * velh_start
 velv = _val * velv_start
 
+var _nova_cor = merge_colour(c_white, cor_original,_val)
+
+image_blend = _nova_cor
+
 if vida_atual <=0 instance_destroy() 
 
 

@@ -5,3 +5,5 @@ vida_atual = vida_max
 
 velh_start = 0
 velv_start = 0
+
+cor_original = c_white
