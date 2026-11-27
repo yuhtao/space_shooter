@@ -158,20 +158,22 @@ tiro_1 = function()
 {
 	//armazenar a instancia criada dentro de uma variavel para poder mexer nela
 	//depois
+    var _variacaox = 5
+    var _x = x + random_range(-_variacaox, _variacaox)
 	audio_play_sound(tiro_som, 1, 0)
-	var _tiro =instance_create_layer(x ,y ,"disparos" ,obj_disparo_player)
+	var _tiro =instance_create_layer(_x ,y ,"disparos" ,obj_disparo_player)
 	
 }
 tiro_2 = function()
 {
+    var _variacaox = 8
+    var _x = x + random_range(-_variacaox, _variacaox)
 	audio_play_sound(snd_multi_disp, 1, 0)
 	//criando tiro power up que dispara 2 tiros
-	var _tiro = instance_create_layer(x - 12 ,y-10,"disparos", obj_disparo_player)
-	
-	
+	var _tiro = instance_create_layer( _x +10 ,y-10,"disparos", obj_disparo_player)
 	
 	//posso usar a mesma variavel depois para adicionar outro valor nela
-	_tiro = instance_create_layer(x + 12 ,y-10,"disparos", obj_disparo_player)
+	_tiro = instance_create_layer(_x -10 ,y-10,"disparos", obj_disparo_player)
 	
 	
 	

@@ -12,6 +12,9 @@ function ativar_histop(_tempo = 30)
     
     global.hitstop = true
     obj_hitstop.timer_hitstop = _tempo
+    
+    //parar backgrounds enquanto o hitstop for true
+    para_backgrounds(obj_hitstop.lista_com_backgrounds)
 }
 
 
@@ -54,12 +57,50 @@ function pega_backgrounds()
 function para_backgrounds(_lista_com_backgrounds)
 {
     //pegue o tamanho do array
-    
+    var _qtd = array_length(_lista_com_backgrounds)
     //use um laço for para rodar pelo array 
-    
-    //trave a velocidade de todas as layers
+    for (var i = 0; i< _qtd; i++)
+    {
+        //pegando o nome da camada atual
+        var _atual = _lista_com_backgrounds[i]
+        
+         //guardando a vspeed da layer atual
+        var _vspeed = layer_get_vspeed(_atual)
+        
+        //guardando a hspeed da layer atual
+        var _hspeed = layer_get_hspeed(_atual)
+       
+        //inserindo o valor da hspeed e vspeed das layers nos arrays
+        array_push(obj_hitstop.bgs_vspeed,_vspeed)
+        array_push(obj_hitstop.bgs_hspeed,_hspeed)
+        
+        
+         //travar a velocidade de todas as layers de _atual
+        layer_hspeed(_atual, 0)
+        layer_vspeed(_atual, 0)
+    }
+   
 }
 
+function destrava_bgs(_lista_com_backgrounds, _bgs_hspeed, _bgs_vspeed)
+{
+    var _qtd = array_length(_lista_com_backgrounds)
+    
+    //rodando pela minha lista 
+    for (var i = 0; i< _qtd; i++)
+    {
+        //variavel armazenando os backgrounds no seu indice
+        var _atual  = _lista_com_backgrounds[i]
+        //armazenando hspeed 
+        var _hspeed = _bgs_hspeed[i]
+        //armazenando vspeed
+        var _vspeed = _bgs_vspeed[i]
+        
+        //definindo a velocidade de cada layer
+        layer_hspeed(_atual, _hspeed)
+        layer_vspeed(_atual, _vspeed)
+    }
+}
 
 
 

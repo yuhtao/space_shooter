@@ -66,6 +66,7 @@
     {"id":{"name":"obj_pei_3_b","path":"objects/obj_pei_3_b/obj_pei_3_b.yy",},},
     {"id":{"name":"obj_player","path":"objects/obj_player/obj_player.yy",},},
     {"id":{"name":"obj_power_up","path":"objects/obj_power_up/obj_power_up.yy",},},
+    {"id":{"name":"obj_rastro_tiro","path":"objects/obj_rastro_tiro/obj_rastro_tiro.yy",},},
     {"id":{"name":"obj_screenshake","path":"objects/obj_screenshake/obj_screenshake.yy",},},
     {"id":{"name":"obj_tutorial","path":"objects/obj_tutorial/obj_tutorial.yy",},},
     {"id":{"name":"obj_tween","path":"objects/obj_tween/obj_tween.yy",},},

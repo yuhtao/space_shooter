@@ -3,6 +3,9 @@ timer_hitstop = 0
 
 lista_com_backgrounds = pega_backgrounds()
 
+bgs_hspeed = []
+bgs_vspeed = []
+
 sair_histop = function()
 {
     //se não tiver acontecendo hitstop eu mando a speed das imagens ser 1 e num faço mais nada
@@ -21,11 +24,14 @@ sair_histop = function()
     with (all) 
     {
     	image_speed = 0
+        
     }
     
     if timer_hitstop <= 0
     {
         global.hitstop = false
+        //destravar as bgs
+        destrava_bgs(lista_com_backgrounds, bgs_hspeed, bgs_vspeed)
         with (all) {
         	image_speed = 1
         }
