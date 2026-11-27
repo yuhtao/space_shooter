@@ -3,8 +3,8 @@
   "%Name":"notas",
   "name":"notas",
   "parent":{
-    "name":"Efeitos",
-    "path":"folders/Efeitos.yy",
+    "name":"hitstop",
+    "path":"folders/Efeitos/hitstop.yy",
   },
   "resourceType":"GMNotes",
   "resourceVersion":"2.0",

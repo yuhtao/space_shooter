@@ -1,5 +1,6 @@
-draw_sprite_ext(sprite_index,image_index, x, y, escala_x, escala_y, image_angle,c_white,image_alpha)
-
+if mostrar{
+    draw_sprite_ext(sprite_index,image_index, x, y, escala_x, escala_y, image_angle, image_blend, image_alpha)
+}
 //definindo fonte
 draw_set_font(fnt_texto)
 

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_dmage_flash",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_dmage_flash",
+  "parent":{
+    "name":"scripts",
+    "path":"folders/Efeitos/damage_flash/scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

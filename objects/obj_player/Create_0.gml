@@ -7,6 +7,8 @@ velh = 0
 velv = 0
 vel = 3
 
+mostrar = true
+
 tiro_som = choose(snd_disparo1, snd_disparo1b)
 
 //tocar musica
@@ -38,7 +40,7 @@ lv_disparo = 1
 meu_escudo = noone
 
 //tempo de invencibilidade
-iframe = 80
+invencivel = 60
 
 //timer para poder tomar dano
 tempo_para_dano = 0
@@ -49,6 +51,13 @@ tempo_para_dano = 0
 #region metodos
 mover_jogador = function()
 {
+    
+    //se eu estou invencivel eu altero o valor de mostrar
+    if tempo_para_dano > 0 and not meu_escudo
+        mostrar = !mostrar
+    //zerou o tempo então fica visivel
+    else 
+        mostrar = true
 	//variaveis para pegar as teclas
 	 var _cima, _baixo, _esq, _direita, _atirar	
 	 
@@ -129,7 +138,7 @@ mover_jogador = function()
 	 
 	 {
 		 //ao atirar minha escala x e y vai aumentar
-		 escala_x = 0.9
+		 escala_x = 0.8
 		 escala_y = 1.8
 		 //chamando o método do tiro dependendo do level dele
 		 if lv_disparo == 1
@@ -224,6 +233,8 @@ repeat(_vezes)
 
 perdeu_vida = function()
 {
+    
+    
 	//se o tempo para tomar dano for maior que 0 eu encerro a função ali
 	//em função return encerra a função, mas ela faz mais que isso só que aqui
 	//da pra fazer isso
@@ -243,14 +254,16 @@ perdeu_vida = function()
 		hp--
 		audio_play_sound(snd_dano, 1, 0)
 		//se tomei dano então o tempo para tomar dano roda
-		tempo_para_dano = iframe
+		tempo_para_dano = invencivel
         //tomei dano então vai da aquela travada
+        ativa_flash()
         ativar_histop(15)
 	}
 	//se hp não for maior que 1 então morri, me destroi
 	else
 	{
 		audio_play_sound(snd_explosao, 1, 0)
+        ativa_flash()
 		//se morri a vai tremer violentamente
 		treme_tela(180)
 		instance_destroy()
